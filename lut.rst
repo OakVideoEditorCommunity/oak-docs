@@ -60,6 +60,13 @@ Usage
 
 4. The result is visible in the Sequence Viewer. On export, the original high-quality source is re-rendered and the LUT effect is preserved.
 
+LUT Library
+~~~~~~~~~~~
+
+Oak maintains a global **LUT library**: a set of directories that are scanned for LUT files. Configure it in ``Edit > Preferences > LUT`` with ``Add...`` / ``Remove``; directories are scanned recursively for ``.cube`` and ``.3dl`` files.
+
+In the Param Editor, the ``LUT File`` row of an ``OCIO LUT`` node has a combo box listing all library LUTs, shown as paths relative to their library directory. Picking one fills in the path. For files outside the library, use the ``Other (Custom File)...`` entry together with the regular path field and browse button. The browse dialog also offers the library directories as sidebar shortcuts.
+
 Supported LUT Formats
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -69,6 +76,11 @@ Currently supported:
 - ``.3dl``
 
 Other formats (``.csp``, ``.lut``, ``.spi1d`` / ``.spi3d``, etc.) are not loaded by the ``OCIO LUT`` node.
+
+Error Handling
+~~~~~~~~~~~~~~
+
+If the LUT file is missing, has an unsupported extension, or fails to load in OCIO, the node passes the input through unchanged so rendering stays safe. The node records the reason and shows it in the status bar instead of failing silently.
 
 Color Grading Nodes
 -------------------
@@ -86,6 +98,7 @@ OCIO Grading Primary (Linear)
 
 - Parameters: Contrast, Offset, Exposure, Saturation, Pivot, Black Clamp, White Clamp.
 - Processes in linear space using ``OCIO::GradingPrimaryTransform``.
+- The white>black clamp invariant is enforced per frame, so keyframed or connected clamp values cannot produce invalid transforms. When the black clamp is a static value, the white clamp's UI minimum tracks it automatically.
 
 Display Transform
 ~~~~~~~~~~~~~~~~~
@@ -100,12 +113,10 @@ Clicking a color parameter opens the ``ColorDialog``:
 
 - Color wheel, HSV value slider, numeric inputs, and swatches.
 - A color-space chooser; returned values are converted to the project reference space.
+- The Display tab and display→reference conversion are enabled: a color picked in display space is converted back to the reference space correctly (covered by a round-trip regression test).
 
 Limitations and Known Issues
 ----------------------------
 
-- The ``OCIO LUT`` node has no global LUT library; each node references its own file path.
-- If the file does not exist or the extension is unsupported, the node passes the input through unchanged (no error, but no effect).
-- In the ``ColorDialog``, the display→reference inverse transform is disabled to avoid an OCIO reverse-conversion crash (FIXME).
-- ``OCIOGradingTransformLinearNode`` temporarily disables dynamic minimum clamp limits because they interfered with keyframing and connections.
-- Regression tests for LUT behavior are in ``tests/gtest/color_lut_test.cpp``.
+- Only ``.cube`` and ``.3dl`` files are loaded by the ``OCIO LUT`` node; other formats are passed through unchanged (with a status-bar message).
+- Regression tests for LUT behavior are in ``tests/gtest/color_lut_test.cpp``; LUT library and LUT file-field UI tests are in ``tests/gtest/lut_file_field_test.cpp``.

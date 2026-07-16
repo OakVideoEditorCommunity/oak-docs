@@ -26,11 +26,15 @@ Each footage item can be in one of the following proxy states:
 Creating Proxies
 ----------------
 
-Oak provides several ways to manage proxies:
+Oak provides a dedicated **Proxy dialog** for managing proxies. It can be opened from several entry points:
 
-1. **Footage Manager**: select one or more footage items → right-click → ``Generate Proxy`` / ``Use Proxy`` / ``Reveal Proxy`` / ``Delete Proxy``.
-2. **Timeline**: select clip(s) → right-click → proxy menu.
-3. **Global settings**: ``Tools > Proxy Settings`` opens the Disk tab in Preferences.
+1. ``Tools > Proxy Settings...``.
+2. **Project panel**: select one or more footage items → right-click → ``Proxy`` → ``Proxy Settings...``.
+3. **Timeline**: select clip(s) → right-click → ``Proxy`` → ``Proxy Settings...``.
+
+The dialog shows the global proxy settings, lets you define custom settings for the selected footage, and provides ``Generate`` and ``Delete`` buttons.
+
+The per-item context actions (``Generate Proxy`` / ``Use Proxy`` / ``Reveal Proxy`` / ``Delete Proxy``) are still available in the project panel and timeline context menus for quick operations.
 
 .. figure:: images/proxy_menu.png
    :align: center
@@ -41,7 +45,7 @@ Oak provides several ways to manage proxies:
 Proxy Settings
 --------------
 
-Proxy presets are global, located in ``Edit > Preferences > Disk``.
+Proxy settings are **global by default**, located in the ``Proxy Settings`` group under ``Edit > Preferences > Disk``. Each footage item can override them with custom settings, configured in the Proxy dialog and persisted in the project file.
 
 Adjustable parameters:
 
@@ -59,6 +63,16 @@ Adjustable parameters:
      - H.264 quality factor; default 23.
    - - Preset
      - Encoding speed preset; default ``veryfast``, range ``ultrafast`` to ``veryslow``.
+   - - Include audio in proxies
+     - Default on. When enabled, the source audio streams are included in the proxy (encoded as AAC).
+   - - ffmpeg Executable
+     - Path to the ``ffmpeg`` binary. Leave empty for auto-detection.
+
+When no path is configured, ``ffmpeg`` is auto-detected in the following order:
+
+1. The configured path, if set and usable.
+2. The system ``PATH``.
+3. Common install locations, e.g. ``/opt/homebrew/bin/ffmpeg`` and ``/usr/local/bin/ffmpeg`` on macOS, the application directory, and ``/usr/bin``.
 
 Proxy File Location
 -------------------
@@ -67,7 +81,9 @@ Proxy files are stored under the project's disk-cache directory:
 
 ::
 
-   <project_cache_path>/proxy/<unique_id>-<stream_index>.<width>x<height>.v<version>.mp4
+   <project_cache_path>/proxy/<unique_id>-<stream>.<W>x<H>.v<version>.a<0|1>.<ext>
+
+The ``a`` marker records whether audio is included: ``a1`` when audio inclusion was enabled, ``a0`` otherwise.
 
 While generating, the temporary file is named:
 
@@ -78,9 +94,10 @@ While generating, the temporary file is named:
 Proxy Generation Process
 ------------------------
 
-- Oak calls ``ffmpeg`` from the system PATH to transcode.
-- Only the **video stream** is transcoded; audio is dropped (``-an``).
-- Encoding uses ``libx264``, ``-pix_fmt yuv420p``, and ``-movflags +faststart``.
+- Oak runs ``ffmpeg`` (see auto-detection above) to transcode.
+- The requested video stream is mapped first, so it becomes stream 0 in the proxy.
+- When audio inclusion is enabled, all source audio streams are mapped after the video stream and encoded as AAC 128 kbps; otherwise audio is dropped (``-an``).
+- Video encoding uses ``libx264``, ``-pix_fmt yuv420p``, and ``-movflags +faststart``.
 - Background tasks appear in the Task Manager; the state changes to ``ready`` when finished.
 
 Enabling and Disabling Proxies
@@ -93,14 +110,11 @@ Enabling and Disabling Proxies
 Behavior on Export
 ------------------
 
-- Preview / offline rendering (``RenderMode::kOffline``) uses the proxy if it is available.
+- Preview / offline rendering (``RenderMode::kOffline``) uses the proxy if it is available, decoding audio from the proxy when present.
 - Export (``RenderMode::kOnline``) **always uses the original high-quality source** and never the proxy.
 - You do not need to disable proxies before exporting.
 
 Limitations
 -----------
 
-- There is no per-footage proxy preset; only the global preset is available.
-- Proxies contain video only, no audio; they are intended for picture preview.
-- Proxy generation depends on ``ffmpeg`` being available in the system PATH; if ``ffmpeg`` is missing, the proxy task fails.
-- There is no standalone proxy dialog; the entry points are scattered across the project panel, timeline context menu, and Preferences.
+- Proxies are only used for preview / offline rendering; export always uses the original high-quality source.

@@ -19,7 +19,9 @@ Synchronize by Waveform
 - Use case: no reliable timecode, but the audio content is the same across sources.
 - Operation: select two or more clips with cached waveforms on the timeline → right-click → ``Synchronize by Waveform`` (shortcut ``Ctrl+Shift+W``).
 - The algorithm extracts an RMS envelope and estimates the offset using normalized cross-correlation.
+- Uncached waveform regions are not treated as silence: envelope extraction marks uncached windows as invalid and the correlation skips them, so partially cached clips still align accurately.
 - Window size is 50 ms; maximum supported offset is 10 minutes.
+- ``Synchronize by Waveform (Adjust Speed)`` is a variant for sources running at slightly different speeds (e.g. 24 fps vs 25 fps pull-down). When plain offset alignment is inconclusive, it searches a playback-rate range of 0.75–1.34 and applies the estimated rate as a clip speed change together with the offset placement, as a single undoable operation.
 
 Timecode / BWF Auto-Detection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -30,7 +32,15 @@ Timecode / BWF Auto-Detection
   - ``time_reference``: the BWF ``bext`` chunk sample reference.
 
 - Detected source start times are written to the footage's ``FootageDescription`` and saved with the project.
-- If a file does not contain these metadata fields, ``Synchronize by Source Time`` cannot be used.
+- If a file does not contain these metadata fields, ``Synchronize by Source Time`` cannot be used unless a source start time is set manually (see below).
+
+Manually Setting the Source Start Time
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Right-click a footage item → ``Properties`` opens the Footage Properties dialog, which contains a ``Source Start Time`` field: an enable checkbox plus a value in seconds.
+- Use it for footage whose metadata lacks timecode / BWF information, or where auto-detection produced a wrong value.
+- The dialog also indicates whether the current value was auto-detected (and from which metadata) or set manually.
+- The value is used by ``Synchronize by Source Time`` and is saved with the project.
 
 Multicam Editing
 ----------------
@@ -70,10 +80,3 @@ Limitations
 - Only the simple ``Sequence → MultiCamNode`` structure is supported.
 - There is no cut-list export.
 - The README roadmap lists "full multicam angle switching" as a 0.5 milestone, so the current implementation is still early.
-
-Audio Sync Limitations
-~~~~~~~~~~~~~~~~~~~~~~
-
-- Waveform sync relies on cached regions of the ``AudioWaveformCache``; uncached regions are filled with zeros, which may reduce accuracy.
-- There is no UI for manually entering or correcting source start times; detection is fully automatic.
-- Only overall offset alignment is supported; stretch / speed-change sync is not supported.
