@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Histogram &#8212; Oak Video Editor Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=7f00635f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Proxy Editing" href="proxy_editing.html" />
+    <link rel="prev" title="LUT" href="lut.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="histogram">
+<h1>Histogram<a class="headerlink" href="#histogram" title="Link to this heading">¶</a></h1>
+<p>Oak provides monitoring tools in the <strong>Scopes</strong> panel to help judge exposure and color distribution. The panel currently supports three scopes: Waveform, Vectorscope, and Histogram.</p>
+<section id="opening-the-scopes-panel">
+<h2>Opening the Scopes Panel<a class="headerlink" href="#opening-the-scopes-panel" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The scopes panel is hidden by default. Open it from the <code class="docutils literal notranslate"><span class="pre">Window</span></code> menu or the dock-panel manager.</p></li>
+<li><p>Once opened, the scopes follow the currently focused viewer (Sequence Viewer or Footage Viewer).</p></li>
+</ul>
+</section>
+<section id="switching-scope-types">
+<h2>Switching Scope Types<a class="headerlink" href="#switching-scope-types" title="Link to this heading">¶</a></h2>
+<p>A drop-down at the top of the Scopes panel switches between:</p>
+<ul class="simple">
+<li><p><strong>Waveform</strong></p></li>
+<li><p><strong>Vectorscope</strong></p></li>
+<li><p><strong>Histogram</strong></p></li>
+</ul>
+</section>
+<section id="id1">
+<h2>Histogram<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Shows the RGB channels overlaid as a 256-level luminance distribution.</p></li>
+<li><p>GPU path uses the <code class="docutils literal notranslate"><span class="pre">rgbhistogram.frag</span></code> / <code class="docutils literal notranslate"><span class="pre">rgbhistogram_secondary.frag</span></code> shaders.</p></li>
+<li><p>Falls back to CPU statistics when the backend does not support the GPU path (for example some Vulkan paths).</p></li>
+</ul>
+</section>
+<section id="waveform">
+<h2>Waveform<a class="headerlink" href="#waveform" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Displays luminance distribution with RGB overlaid; the Y axis corresponds to image brightness.</p></li>
+<li><p>Overlays IRE graticule lines to judge exposure.</p></li>
+<li><p>GPU path uses <code class="docutils literal notranslate"><span class="pre">rgbwaveform.frag</span></code> / <code class="docutils literal notranslate"><span class="pre">rgbwaveform.vert</span></code>.</p></li>
+</ul>
+</section>
+<section id="vectorscope">
+<h2>Vectorscope<a class="headerlink" href="#vectorscope" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Displays chroma distribution.</p></li>
+<li><p>Overlays standard color targets (R / Mg / B / Cy / G / Yl) to judge white balance and saturation.</p></li>
+<li><p>GPU path uses <code class="docutils literal notranslate"><span class="pre">rgbvectorscope.frag</span></code> / <code class="docutils literal notranslate"><span class="pre">rgbvectorscope.vert</span></code>.</p></li>
+</ul>
+</section>
+<section id="color-management-and-right-click-menu">
+<h2>Color Management and Right-Click Menu<a class="headerlink" href="#color-management-and-right-click-menu" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The scopes analyze the image <strong>after the display transform</strong> (i.e. what the monitor shows), not the raw reference-space data.</p></li>
+<li><p>Right-click a scope to open the <code class="docutils literal notranslate"><span class="pre">ManagedDisplayWidget</span></code> menu and switch Color Space / Display / View / Look.</p></li>
+</ul>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>There is currently no separate <strong>RGB Parade</strong> scope.</p></li>
+<li><p>The histogram does not perform exact peak normalization; the peak display is currently an eyeball estimate and may be improved with a geometry-shader implementation later.</p></li>
+<li><p>The waveform is RGB overlaid; there is no independent Luma or RGB Parade toggle.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Oak Video Editor Manual</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_features.html">Basic Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nodes.html">Nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lut.html">LUT</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Histogram</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#opening-the-scopes-panel">Opening the Scopes Panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#switching-scope-types">Switching Scope Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">Histogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#waveform">Waveform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#vectorscope">Vectorscope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#color-management-and-right-click-menu">Color Management and Right-Click Menu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="proxy_editing.html">Proxy Editing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_sync_and_multicam.html">Audio Sync and Multicam Editing</a></li>
+</ul>
+
+
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Oak Video Editor Community.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/histogram.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

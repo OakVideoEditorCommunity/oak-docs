@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>直方图 &#8212; Oak Video Editor Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=7f00635f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>直方图<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>Oak 在 <strong>示波器（Scope）</strong> 面板中提供监看工具，帮助判断曝光与色彩分布。当前支持三种示波器：波形图、矢量示波器、直方图。</p>
+<section id="id2">
+<h2>打开示波器面板<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>默认布局中示波器面板被隐藏。可通过 <code class="docutils literal notranslate"><span class="pre">窗口</span></code> 菜单或停靠面板管理器打开 <strong>示波器</strong>。</p></li>
+<li><p>打开后，示波器会自动跟随当前焦点的查看器（序列查看器或素材查看器）。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>切换示波器类型<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>示波器面板顶部有一个下拉框，可切换：</p>
+<ul class="simple">
+<li><p><strong>波形图（Waveform）</strong></p></li>
+<li><p><strong>矢量示波器（Vectorscope）</strong></p></li>
+<li><p><strong>直方图（Histogram）</strong></p></li>
+</ul>
+</section>
+<section id="histogram">
+<h2>直方图（Histogram）<a class="headerlink" href="#histogram" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>显示 RGB 三色叠加的 256 级亮度分布。</p></li>
+<li><p>GPU 路径使用 <code class="docutils literal notranslate"><span class="pre">rgbhistogram.frag</span></code> / <code class="docutils literal notranslate"><span class="pre">rgbhistogram_secondary.frag</span></code> 着色器计算。</p></li>
+<li><p>若后端不支持 GPU（如 Vulkan 的某些路径），会回退到 CPU 统计。</p></li>
+</ul>
+</section>
+<section id="waveform">
+<h2>波形图（Waveform）<a class="headerlink" href="#waveform" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>以 RGB 叠加方式显示亮度分布，Y 轴对应画面亮度。</p></li>
+<li><p>叠加 IRE 刻度线，便于判断曝光。</p></li>
+<li><p>GPU 路径使用 <code class="docutils literal notranslate"><span class="pre">rgbwaveform.frag</span></code> / <code class="docutils literal notranslate"><span class="pre">rgbwaveform.vert</span></code>。</p></li>
+</ul>
+</section>
+<section id="vectorscope">
+<h2>矢量示波器（Vectorscope）<a class="headerlink" href="#vectorscope" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>以色度分布方式显示画面颜色信息。</p></li>
+<li><p>叠加标准色靶（R / Mg / B / Cy / G / Yl），便于判断白平衡与饱和度。</p></li>
+<li><p>GPU 路径使用 <code class="docutils literal notranslate"><span class="pre">rgbvectorscope.frag</span></code> / <code class="docutils literal notranslate"><span class="pre">rgbvectorscope.vert</span></code>。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>色彩管理与右键菜单<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>示波器分析的是 <strong>经过显示转换后的图像</strong> （即监视器看到的样子），而非原始参考空间数据。</p></li>
+<li><p>右键示波器可调出 <code class="docutils literal notranslate"><span class="pre">ManagedDisplayWidget</span></code> 菜单，切换 Color Space / Display / View / Look。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>限制<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>当前没有独立的 <strong>RGB Parade（RGB 分离并列波形）</strong> 示波器。</p></li>
+<li><p>直方图未做精确峰值归一化，峰值显示为“肉眼估算”，后续可能通过几何着色器改进。</p></li>
+<li><p>波形图为 RGB 叠加，没有独立的 Luma / RGB Parade 切换。</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Oak Video Editor Manual</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_features.html">Basic Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes.html">Nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lut.html">LUT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../histogram.html">Histogram</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../proxy_editing.html">Proxy Editing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio_sync_and_multicam.html">Audio Sync and Multicam Editing</a></li>
+</ul>
+
+
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Oak Video Editor Community.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/zh/直方图.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

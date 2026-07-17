@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>节点 &#8212; Oak Video Editor Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=7f00635f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>节点<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>Oak 采用基于节点的合成与效果系统。每个片段、效果、转场、合成操作最终都表现为节点图中的节点；通过连接节点的输入与输出，可以灵活地控制画面与声音。</p>
+<section id="id2">
+<h2>节点图基础<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>节点（Node）</strong>：最小的处理单元。节点有若干 <strong>输入</strong>，并通过自身的计算产生输出。</p></li>
+<li><p><strong>输入 / 输出</strong>：一个节点的输出可作为另一个节点输入的来源。连接后，数据会按帧向下游流动。</p></li>
+<li><p><strong>上下文（Context）</strong>：Sequence、Track、Block、NodeGroup 等都可以作为上下文，用来组织和框选一组节点。双击片段会进入该片段的节点上下文。</p></li>
+<li><p><strong>关键帧</strong>：多数数值、颜色、向量输入都可以随时间变化，形成关键帧动画。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>常见内置节点分类<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h3>项目 / 媒体 / 时间线<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>节点</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>素材（Footage）</p></td>
+<td><p>引用外部媒体文件，是大多数片段的起点。</p></td>
+</tr>
+<tr class="row-odd"><td><p>序列（Sequence）</p></td>
+<td><p>时间线对象，包含视频轨、音频轨、字幕轨。</p></td>
+</tr>
+<tr class="row-even"><td><p>轨道（Track）</p></td>
+<td><p>同类型轨道的容器，混合其上的所有片段。</p></td>
+</tr>
+<tr class="row-odd"><td><p>片段（Clip）</p></td>
+<td><p>时间轴上的媒体块。</p></td>
+</tr>
+<tr class="row-even"><td><p>空隙（Gap）</p></td>
+<td><p>空白片段，用于占位。</p></td>
+</tr>
+<tr class="row-odd"><td><p>字幕（Subtitle）</p></td>
+<td><p>字幕块。</p></td>
+</tr>
+<tr class="row-even"><td><p>合并（Merge）</p></td>
+<td><p>将两层纹理叠加合成。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3>生成器<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>节点</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>纯色（Solid）</p></td>
+<td><p>生成指定颜色的画面。</p></td>
+</tr>
+<tr class="row-odd"><td><p>文本（Text）</p></td>
+<td><p>生成文字层。</p></td>
+</tr>
+<tr class="row-even"><td><p>多边形 / 形状</p></td>
+<td><p>生成矢量形状。</p></td>
+</tr>
+<tr class="row-odd"><td><p>噪波（Noise）</p></td>
+<td><p>生成噪波纹理。</p></td>
+</tr>
+<tr class="row-even"><td><p>数值（Value）</p></td>
+<td><p>输出浮点、整数、向量、颜色、矩阵等数值。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h3>几何 / 扭曲<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>节点</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>变换（Transform）</p></td>
+<td><p>位置、旋转、缩放、锚点、自动缩放、插值。</p></td>
+</tr>
+<tr class="row-odd"><td><p>裁剪（Crop）</p></td>
+<td><p>裁剪画面。</p></td>
+</tr>
+<tr class="row-even"><td><p>翻转（Flip）</p></td>
+<td><p>水平或垂直翻转。</p></td>
+</tr>
+<tr class="row-odd"><td><p>四角定位（Corner Pin）</p></td>
+<td><p>四角变形。</p></td>
+</tr>
+<tr class="row-even"><td><p>遮罩（Mask）</p></td>
+<td><p>创建并羽化遮罩。</p></td>
+</tr>
+<tr class="row-odd"><td><p>波纹 / 旋转扭曲 / 平铺</p></td>
+<td><p>各种扭曲效果。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h3>颜色 / 调色<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>节点</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OCIO LUT</p></td>
+<td><p>加载 <code class="docutils literal notranslate"><span class="pre">.cube</span></code> / <code class="docutils literal notranslate"><span class="pre">.3dl</span></code> LUT 文件并应用。</p></td>
+</tr>
+<tr class="row-odd"><td><p>三色轮（Three-Way Color）</p></td>
+<td><p>Shadow / Midtone / Highlight 三色轮调色。</p></td>
+</tr>
+<tr class="row-even"><td><p>OCIO 初级调色（Linear）</p></td>
+<td><p>Contrast / Offset / Exposure / Saturation 等参数。</p></td>
+</tr>
+<tr class="row-odd"><td><p>显示转换（Display Transform）</p></td>
+<td><p>显式 Display / View / Direction 转换。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h3>转场<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>节点</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>交叉溶解（Cross Dissolve）</p></td>
+<td><p>两段素材之间的淡入淡出。</p></td>
+</tr>
+<tr class="row-odd"><td><p>浸入颜色（Dip To Color）</p></td>
+<td><p>过渡到指定颜色。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id9">
+<h3>滤镜 / 键控<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>节点</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>模糊（Blur）</p></td>
+<td><p>Box / Gaussian / Directional / Radial 模糊。</p></td>
+</tr>
+<tr class="row-odd"><td><p>马赛克</p></td>
+<td><p>像素化画面。</p></td>
+</tr>
+<tr class="row-even"><td><p>描边 / 投影</p></td>
+<td><p>形状描边与投影。</p></td>
+</tr>
+<tr class="row-odd"><td><p>色度键（Chroma Key）</p></td>
+<td><p>基于颜色抠像。</p></td>
+</tr>
+<tr class="row-even"><td><p>色差键（Color Difference Key）</p></td>
+<td><p>更精细的抠像。</p></td>
+</tr>
+<tr class="row-odd"><td><p>去溢色（Despill）</p></td>
+<td><p>去除绿幕溢色。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id10">
+<h3>数学 / 时间 / 音频<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>节点</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>数学（Math）</p></td>
+<td><p>对输入做加减乘除等数学运算。</p></td>
+</tr>
+<tr class="row-odd"><td><p>三角函数</p></td>
+<td><p>三角函数运算。</p></td>
+</tr>
+<tr class="row-even"><td><p>时间输入 / 时间重映射 / 时间偏移</p></td>
+<td><p>控制时间相关动画或重映射片段时间。</p></td>
+</tr>
+<tr class="row-odd"><td><p>音量（Volume）</p></td>
+<td><p>调整音频音量。</p></td>
+</tr>
+<tr class="row-even"><td><p>声像（Pan）</p></td>
+<td><p>调整左右声道平衡。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id11">
+<h2>节点编辑器操作<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<h3>添加节点<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>在节点编辑器空白处右键 → <code class="docutils literal notranslate"><span class="pre">添加</span></code>，选择分类和节点。</p></li>
+<li><p>也可以从 <strong>素材管理器</strong> 直接把素材拖到节点编辑器，自动生成素材节点。</p></li>
+</ul>
+</section>
+<section id="id13">
+<h3>连接与断开<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>在节点的输出端口按住左键拖到另一个节点的输入端口，即可建立连接。</p></li>
+<li><p>把已有连线的输入端拖到空白处可断开。</p></li>
+<li><p>把新节点拖到已有连线上方，会自动插入到连线中间。</p></li>
+</ul>
+</section>
+<section id="id14">
+<h3>选择与移动<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>框选、<code class="docutils literal notranslate"><span class="pre">Ctrl</span></code> / <code class="docutils literal notranslate"><span class="pre">Shift</span></code> 多选。</p></li>
+<li><p>选中后按方向键可微移节点位置。</p></li>
+</ul>
+</section>
+<section id="id15">
+<h3>展开 / 折叠<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>节点项可展开显示所有可连接输入。</p></li>
+<li><p>数组输入（如轨道的 <code class="docutils literal notranslate"><span class="pre">块</span></code> 输入）展开后可看到每个元素。</p></li>
+</ul>
+</section>
+<section id="id16">
+<h3>分组<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>选中多个节点 → 右键 → <code class="docutils literal notranslate"><span class="pre">分组</span></code>，会创建一个 <strong>节点组（NodeGroup）</strong>。</p></li>
+<li><p>分组后，组对外暴露输入透传和输出透传，内部节点仍可双击进入编辑。</p></li>
+<li><p>右键组 → <code class="docutils literal notranslate"><span class="pre">取消分组</span></code> 可恢复。</p></li>
+</ul>
+</section>
+<section id="id17">
+<h3>删除<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>选中节点或连线后按 <code class="docutils literal notranslate"><span class="pre">Delete</span></code>。</p></li>
+<li><p>删除节点时会自动断开所有连接。</p></li>
+</ul>
+</section>
+</section>
+<section id="id18">
+<h2>关键帧<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>在 <strong>参数编辑器</strong> 中，参数右侧的圆点即为关键帧开关。</p></li>
+<li><p>开启关键帧后，移动播放头并修改参数即可自动记录关键帧。</p></li>
+<li><p>关键帧类型包括：线性（Linear）、保持（Hold）、贝塞尔（Bezier）。</p></li>
+<li><p>在 <strong>曲线编辑器（Curve）</strong> 面板中可更精细地编辑关键帧曲线。</p></li>
+</ul>
+</section>
+<section id="openfx">
+<h2>OpenFX 插件节点<a class="headerlink" href="#openfx" title="Link to this heading">¶</a></h2>
+<p>Oak 0.3+ 支持 OpenFX（OFX）插件：</p>
+<ul class="simple">
+<li><p>启动时会扫描 OFX 插件路径并把 OFX 插件注册为节点。</p></li>
+<li><p>在节点编辑器的添加菜单中，OFX 插件会按分类列出。</p></li>
+<li><p>OFX 参数会自动映射为 Oak 参数类型（整数、浮点、布尔、颜色、向量、下拉、按钮等）。</p></li>
+<li><p>在节点图中，OFX 插件节点只显示纹理输入，避免节点过高；标量参数请在参数编辑器中调节。</p></li>
+<li><p>项目保存时会记录插件标识符与路径，加载时会先注册插件再实例化节点。</p></li>
+</ul>
+</section>
+<section id="id19">
+<h2>节点预设与复制<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>选中节点后 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+V</span></code> 可复制节点及其依赖子图。</p></li>
+<li><p>目前没有独立的“节点预设库”，可通过复制粘贴或打包成 <strong>节点组</strong> 来复用常用效果。</p></li>
+</ul>
+</section>
+<section id="id20">
+<h2>限制与注意事项<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">kPushButton</span></code> 类型参数目前点击事件未真正触发插件动作（OFX 按钮参数仅作为显示）。</p></li>
+<li><p>OFX 音频生成器 / 帧生成器类型插件支持不完整。</p></li>
+<li><p>节点图最多同时显示 10 个上下文。</p></li>
+<li><p>颜色节点（OCIO 系列）需要项目色彩管理配置正确，否则可能无法工作。</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Oak Video Editor Manual</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_features.html">Basic Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes.html">Nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lut.html">LUT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../histogram.html">Histogram</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../proxy_editing.html">Proxy Editing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio_sync_and_multicam.html">Audio Sync and Multicam Editing</a></li>
+</ul>
+
+
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Oak Video Editor Community.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/zh/节点.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

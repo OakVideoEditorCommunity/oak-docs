@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Oak Video Editor 使用手册 &#8212; Oak Video Editor Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=7f00635f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="oak-video-editor">
+<h1>Oak Video Editor 使用手册<a class="headerlink" href="#oak-video-editor" title="Link to this heading">¶</a></h1>
+<p>本文档是 Oak Video Editor 的用户使用手册，内容基于源码与界面整理而成。Oak 目前处于 Alpha 阶段，部分功能仍在迭代，建议先用测试项目熟悉流程。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>英文版请见 <span class="xref std std-doc">en/index</span>。</p>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.html#id2">获取与启动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.html#id3">第一次工作流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.html#id9">常用快捷键速查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.html#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html">基本功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id2">主界面概览</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id3">主要面板</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id4">工具栏</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id6">时间线操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id7">参数编辑器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id8">查看器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id10">导出</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id11">偏好设置与项目属性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD.html#id12">已知限制</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html">节点</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html#id2">节点图基础</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html#id3">常见内置节点分类</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html#id11">节点编辑器操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html#id18">关键帧</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html#openfx">OpenFX 插件节点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html#id19">节点预设与复制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E8%8A%82%E7%82%B9.html#id20">限制与注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LUT.html">LUT</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LUT.html#id1">色彩管理基础</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LUT.html#id3">LUT 节点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LUT.html#id9">调色节点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LUT.html#id11">限制与已知问题</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html">直方图</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html#id2">打开示波器面板</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html#id3">切换示波器类型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html#histogram">直方图（Histogram）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html#waveform">波形图（Waveform）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html#vectorscope">矢量示波器（Vectorscope）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html#id4">色彩管理与右键菜单</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E7%9B%B4%E6%96%B9%E5%9B%BE.html#id5">限制</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html">代理剪辑</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id2">代理状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id3">生成代理的方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id4">代理设置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id5">代理文件存储位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id6">代理生成过程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id7">使用与禁用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id8">导出时的行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E4%BB%A3%E7%90%86%E5%89%AA%E8%BE%91.html#id9">限制</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="%E9%9F%B3%E9%A2%91%E5%90%8C%E6%AD%A5%E5%92%8C%E5%A4%9A%E6%9C%BA%E4%BD%8D%E5%89%AA%E8%BE%91.html">音频同步和多机位剪辑</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="%E9%9F%B3%E9%A2%91%E5%90%8C%E6%AD%A5%E5%92%8C%E5%A4%9A%E6%9C%BA%E4%BD%8D%E5%89%AA%E8%BE%91.html#id2">音频同步</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E9%9F%B3%E9%A2%91%E5%90%8C%E6%AD%A5%E5%92%8C%E5%A4%9A%E6%9C%BA%E4%BD%8D%E5%89%AA%E8%BE%91.html#multicam">多机位剪辑（Multicam）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%E9%9F%B3%E9%A2%91%E5%90%8C%E6%AD%A5%E5%92%8C%E5%A4%9A%E6%9C%BA%E4%BD%8D%E5%89%AA%E8%BE%91.html#id7">限制</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Oak Video Editor Manual</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_features.html">Basic Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes.html">Nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lut.html">LUT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../histogram.html">Histogram</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../proxy_editing.html">Proxy Editing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio_sync_and_multicam.html">Audio Sync and Multicam Editing</a></li>
+</ul>
+
+
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Oak Video Editor Community.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/zh/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
