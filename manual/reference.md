@@ -2,6 +2,8 @@
 
 本手册对应 Oak 0.6 桌面版。界面名称按英文菜单标注，默认快捷键以 Linux 为例。若安装的是 0.5 系列，面板布局和部分命令会不同。
 
+团队协作请参阅 [Oak WebAdmin 部署与授权](./webadmin.md)，已有账号可直接[从 Oak 连接](./webadmin.md#connect)。
+
 ## 按任务查找
 
 <GuideHome directory />

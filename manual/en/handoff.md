@@ -17,3 +17,7 @@ Choose **File → Export → Timeline…** and select a supported interchange fo
 3. Compare matching timecodes on both systems. Check one retimed shot, a title with a specific font and a clear sync point. Verify the final cue and frame before editing further.
 
 For review alone, send a [playable movie](./export.md) and the required subtitles.
+
+## Manage team access
+
+To deploy the service, create accounts or troubleshoot missing libraries, see [Oak WebAdmin setup and access](./webadmin.md).

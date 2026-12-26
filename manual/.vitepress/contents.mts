@@ -30,6 +30,7 @@ export const sections = [
   {zh:"交付与维护",en:"Delivery and maintenance",items:[
     ["export","导出格式、质量与队列","Formats, quality and queues"],
     ["handoff","共享项目与跨软件交接","Sharing and interchange"],
+    ["webadmin","Oak WebAdmin 部署与授权","Oak WebAdmin setup and access"],
     ["keys","快捷键速查与自定义","Keyboard shortcuts"],
     ["trouble","故障排查与恢复","Troubleshooting and recovery"],
     ["glossary","术语与中英对照","Glossary and UI terms"],

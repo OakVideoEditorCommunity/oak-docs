@@ -2,6 +2,8 @@
 
 This manual covers the Oak 0.6 desktop editor. Examples use the English interface and default Linux bindings. Layout and commands differ in the 0.5 series.
 
+For shared projects, see [Oak WebAdmin setup and access](./webadmin.md) or [connect from Oak](./webadmin.md#connect) with an existing account.
+
 ## Browse by task
 
 <GuideHome directory />
