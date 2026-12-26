@@ -24,3 +24,5 @@ Suppose the speaker talks about a camera. Show its photograph just as they name 
 - **Review together**. Add [captions](./captions.md), restore sound, check lip sync and follow the [export steps](./export.md).
 
 You’ve taken an edit from raw footage to delivery. Use the [reference manual](./reference.md) for individual tasks.
+
+To edit an interview with AI, [configure the assistant](./assistant.md), [cut a 30-second opening](./ai-edit.md) and optionally [generate a cutaway](./ai-media.md).

@@ -4,6 +4,8 @@ This manual covers the Oak 0.6 desktop editor. Examples use the English interfac
 
 For shared projects, see [Oak WebAdmin setup and access](./webadmin.md) or [connect from Oak](./webadmin.md#connect) with an existing account.
 
+To edit an interview with AI, [configure the assistant](./assistant.md), [cut a 30-second opening](./ai-edit.md) and optionally [generate a cutaway](./ai-media.md).
+
 ## Browse by task
 
 <GuideHome directory />

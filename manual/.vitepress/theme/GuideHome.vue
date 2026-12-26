@@ -12,9 +12,10 @@ defineProps<{directory?:boolean}>()
     <div class="intro-copy">
       <div class="edition">OAK VIDEO EDITOR　/　0.6</div>
       <h1>{{en?'Oak User Guide':'Oak 使用手册'}}</h1>
-      <p>{{en?'Make a five-second test film with built-in tools, then bring your own footage to the timeline.':'从一段五秒的彩条测试片开始，学会剪辑、加字幕和导出，再用自己的素材讲一个故事。'}}</p>
+      <p>{{en?'Make a five-second test film with built-in tools, then cut a 30-second interview with AI using your own footage.':'从一段五秒的彩条测试片开始，学会剪辑、加字幕和导出，再用自己的素材，跟着 AI 剪辑教程完成一段 30 秒采访。'}}</p>
       <div class="guide-links">
         <a :href="href('start')">{{en?'Getting started':'入门指南'}} →</a>
+        <a :href="href('ai-edit')">{{en?'AI tutorial':'AI 剪辑实战'}} →</a>
         <a :href="href('reference')">{{en?'Reference manual':'详细手册'}} →</a>
       </div>
     </div>

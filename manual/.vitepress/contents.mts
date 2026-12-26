@@ -13,6 +13,11 @@ export const sections = [
     ["sequences","序列格式与时间码","Sequence format and timecode"],
     ["performance","代理、缓存与播放","Proxies, cache and playback"],
   ]},
+  {zh:"AI 剪辑",en:"AI editing",items:[
+    ["assistant","配置助手与权限","Setup and permissions"],
+    ["ai-edit","实战：30 秒采访","Cut a 30-second interview"],
+    ["ai-media","生成与导入补充画面","Generate and import cutaways"],
+  ]},
   {zh:"剪辑与精修",en:"Editing and trimming",items:[
     ["edit","选取、插入与删除","Select, insert and delete"],
     ["trim","修剪、变速与同步","Trim, retime and sync"],
@@ -25,7 +30,6 @@ export const sections = [
     ["audio","声道、混音与响度","Routing, mixing and loudness"],
     ["captions","字幕轨与样式","Caption tracks and styles"],
     ["speech","本地转写与字幕导入","Transcription and import"],
-    ["assistant","AI 助手与权限","AI assistant and permissions"],
   ]},
   {zh:"交付与维护",en:"Delivery and maintenance",items:[
     ["export","导出格式、质量与队列","Formats, quality and queues"],
